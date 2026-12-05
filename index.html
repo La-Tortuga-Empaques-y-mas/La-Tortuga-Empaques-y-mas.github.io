@@ -421,6 +421,7 @@ body.has-bar main{padding-bottom:calc(170px + env(safe-area-inset-bottom,0px))}
 .bulk-box strong{font-weight:800}
 .bulk-ok{display:inline-flex;gap:4px;align-items:center;font-size:12.5px;font-weight:800;color:var(--lime-ink);margin-top:2px}
 .bulk-ok .ms{font-size:16px}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.opt{font:inherit;font-weight:800;font-size:15px;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--lime-ink);background:transparent;color:inherit;cursor:pointer}.opt small{font-weight:700;margin-left:6px;opacity:.85}.opt[aria-pressed="true"]{background:var(--lime-ink);color:#fff}
 .bulk-hint{font-size:12.5px;font-weight:700;color:var(--orange-ink);margin-top:2px}
 .gal-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:28px;scrollbar-width:none;box-shadow:inset 0 0 0 2px var(--line)}
 .gal-track::-webkit-scrollbar{display:none}
@@ -496,7 +497,7 @@ const TEMPORADA={
 /* Los productos de temporada usan la categoría "navidad": solo salen en la sección navideña, no en el catálogo normal. */
 const NAVCAT={id:"navidad",n:"Navidad",d:"Productos de temporada.",ic:"park",k:"c-paper"};
 /* Grupos de la sección navideña: el producto usa "s" con uno de estos nombres. Si un grupo no está aquí, igual se muestra al final. */
-const NAVGRUPOS={"Cajas":{ic:"redeem",d:"Cajas navideñas para galletas, cupcakes, queques y regalos."},"Cortadores":{ic:"cookie",d:"Cortadores con marcador para galletas navideñas decoradas."},"Moldes":{ic:"bakery_dining",d:"Moldes de aluminio con tapa para hornear y regalar el queque navideño."},"Botellas":{ic:"liquor",d:"Para envasar y regalar rompope, ponche y licores caseros."}};
+const NAVGRUPOS={"Cajas":{ic:"redeem",d:"Cajas navideñas para galletas, cupcakes, queques y regalos."},"Cortadores":{ic:"cookie",d:"Cortadores con marcador para galletas navideñas decoradas."},"Sprinkles":{ic:"grain",d:"Sprinkles navideños para queques, cupcakes y galletas."},"Moldes":{ic:"bakery_dining",d:"Moldes de aluminio con tapa para hornear y regalar el queque navideño."},"Botellas":{ic:"liquor",d:"Para envasar y regalar rompope, ponche y licores caseros."}};
 const navOn=()=>TEMPORADA.activa&&PRODUCTOS.some(p=>p.c==="navidad");
 const CATS=[
   {id:"cremas",n:"Chantilly y cremas para batir",d:"Toppings y cremas para cubrir y rellenar.",ic:"icecream",k:"c-navy"},
@@ -2466,6 +2467,835 @@ const PRODUCTOS=[
 ]
 ],
 "u": "Decoraciones transparentes, gemas, velas y piezas tipo vidrio"
+},
+{
+"id": "sp-estrellas-navidenas",
+"c": "navidad",
+"s": "Sprinkles",
+"m": "Temporada navideña",
+"n": "Sprinkles estrellas navideñas",
+"p": "50 g · 500 g · 1 kg",
+"pr": 1500,
+"opts": [
+{
+"k": "50g",
+"p": "50 g",
+"pr": 1500
+},
+{
+"k": "500g",
+"p": "500 g",
+"pr": 12500
+},
+{
+"k": "1kg",
+"p": "1 kg",
+"pr": 23500
+}
+],
+"img": "img/sp-estrellas-navidenas.webp",
+"d": "Estrellitas de azúcar en los colores de la Navidad. Le dan un toque festivo a cualquier queque, cupcake o galleta. Disponible solo en temporada.",
+"x": [
+[
+"Contenido",
+"Estrellas de azúcar"
+],
+[
+"Colores",
+"Rojo, verde y blanco"
+]
+],
+"u": "Queques, cupcakes, galletas y postres navideños"
+},
+{
+"id": "sp-confeti-navideno",
+"c": "navidad",
+"s": "Sprinkles",
+"m": "Temporada navideña",
+"n": "Confeti navideño",
+"p": "50 g · 500 g · 1 kg",
+"pr": 1500,
+"opts": [
+{
+"k": "50g",
+"p": "50 g",
+"pr": 1500
+},
+{
+"k": "500g",
+"p": "500 g",
+"pr": 12500
+},
+{
+"k": "1kg",
+"p": "1 kg",
+"pr": 23500
+}
+],
+"img": "img/sp-confeti-navideno.webp",
+"d": "Confeti de azúcar en rojo, verde y blanco. Clásico para decorar betún, galletas y donas de temporada. Disponible solo en temporada.",
+"x": [
+[
+"Contenido",
+"Confeti redondo de azúcar"
+],
+[
+"Colores",
+"Rojo, verde y blanco"
+]
+],
+"u": "Queques, cupcakes, galletas y postres navideños"
+},
+{
+"id": "sp-acebo-navideno",
+"c": "navidad",
+"s": "Sprinkles",
+"m": "Temporada navideña",
+"n": "Sprinkles hojas de acebo",
+"p": "50 g · 500 g · 1 kg",
+"pr": 1500,
+"opts": [
+{
+"k": "50g",
+"p": "50 g",
+"pr": 1500
+},
+{
+"k": "500g",
+"p": "500 g",
+"pr": 12500
+},
+{
+"k": "1kg",
+"p": "1 kg",
+"pr": 23500
+}
+],
+"img": "img/sp-acebo-navideno.webp",
+"d": "Hojas de acebo verdes con bolitas rojas, el adorno navideño de siempre, listo para poner encima del betún. Disponible solo en temporada.",
+"x": [
+[
+"Contenido",
+"Hojas de acebo y bolitas rojas"
+],
+[
+"Colores",
+"Verde y rojo"
+]
+],
+"u": "Queques, cupcakes, galletas y postres navideños"
+},
+{
+"id": "sp-mix-botas-navidenas",
+"c": "navidad",
+"s": "Sprinkles",
+"m": "Temporada navideña",
+"n": "Mix botas navideñas",
+"p": "50 g · 500 g · 1 kg",
+"pr": 1500,
+"opts": [
+{
+"k": "50g",
+"p": "50 g",
+"pr": 1500
+},
+{
+"k": "500g",
+"p": "500 g",
+"pr": 12500
+},
+{
+"k": "1kg",
+"p": "1 kg",
+"pr": 23500
+}
+],
+"img": "img/sp-mix-botas-navidenas.webp",
+"d": "Mezcla de botitas navideñas, estrellas, bastoncitos y perlas brillantes. Llena de color para decorar con un solo producto. Disponible solo en temporada.",
+"x": [
+[
+"Contenido",
+"Botas, estrellas, bastoncitos y perlas"
+],
+[
+"Colores",
+"Rojo, verde, blanco y dorado"
+]
+],
+"u": "Queques, cupcakes, galletas y postres navideños"
+},
+{
+"id": "sp-mix-arbolitos-dorado",
+"c": "navidad",
+"s": "Sprinkles",
+"m": "Temporada navideña",
+"n": "Mix arbolitos verde y dorado",
+"p": "50 g · 500 g · 1 kg",
+"pr": 1500,
+"opts": [
+{
+"k": "50g",
+"p": "50 g",
+"pr": 1500
+},
+{
+"k": "500g",
+"p": "500 g",
+"pr": 12500
+},
+{
+"k": "1kg",
+"p": "1 kg",
+"pr": 23500
+}
+],
+"img": "img/sp-mix-arbolitos-dorado.webp",
+"d": "Mezcla de arbolitos de Navidad con fideos y perlas en verde, dorado y blanco. Elegante para queques y cupcakes. Disponible solo en temporada.",
+"x": [
+[
+"Contenido",
+"Arbolitos, fideos y perlas"
+],
+[
+"Colores",
+"Verde, dorado y blanco"
+]
+],
+"u": "Queques, cupcakes, galletas y postres navideños"
+},
+{
+"id": "sp-mix-renos",
+"c": "navidad",
+"s": "Sprinkles",
+"m": "Temporada navideña",
+"n": "Mix renos",
+"p": "50 g · 500 g · 1 kg",
+"pr": 1500,
+"opts": [
+{
+"k": "50g",
+"p": "50 g",
+"pr": 1500
+},
+{
+"k": "500g",
+"p": "500 g",
+"pr": 12500
+},
+{
+"k": "1kg",
+"p": "1 kg",
+"pr": 23500
+}
+],
+"img": "img/sp-mix-renos.webp",
+"d": "Mezcla con caritas de reno, perlas brillantes y fideos de colores. Divertida para postres navideños de niños. Disponible solo en temporada.",
+"x": [
+[
+"Contenido",
+"Renos, perlas y fideos"
+],
+[
+"Colores",
+"Café, rojo, rosado y verde"
+]
+],
+"u": "Queques, cupcakes, galletas y postres navideños"
+},
+{
+"id": "sp-mix-regalos",
+"c": "navidad",
+"s": "Sprinkles",
+"m": "Temporada navideña",
+"n": "Mix regalitos",
+"p": "50 g · 500 g · 1 kg",
+"pr": 1500,
+"opts": [
+{
+"k": "50g",
+"p": "50 g",
+"pr": 1500
+},
+{
+"k": "500g",
+"p": "500 g",
+"pr": 12500
+},
+{
+"k": "1kg",
+"p": "1 kg",
+"pr": 23500
+}
+],
+"img": "img/sp-mix-regalos.webp",
+"d": "Mezcla de regalitos de azúcar con estrellas y perlas de colores. Ideal para cupcakes y queques de fiesta navideña. Disponible solo en temporada.",
+"x": [
+[
+"Contenido",
+"Regalitos, estrellas y perlas"
+],
+[
+"Colores",
+"Rojo, verde, amarillo y blanco"
+]
+],
+"u": "Queques, cupcakes, galletas y postres navideños"
+},
+{
+"id": "sp-mix-bellotas",
+"c": "navidad",
+"s": "Sprinkles",
+"m": "Temporada navideña",
+"n": "Mix bellotas",
+"p": "50 g · 500 g · 1 kg",
+"pr": 1500,
+"opts": [
+{
+"k": "50g",
+"p": "50 g",
+"pr": 1500
+},
+{
+"k": "500g",
+"p": "500 g",
+"pr": 12500
+},
+{
+"k": "1kg",
+"p": "1 kg",
+"pr": 23500
+}
+],
+"img": "img/sp-mix-bellotas.webp",
+"d": "Mezcla con bellotas, palitos tipo chocolate y perlas en tonos cálidos. Para postres con estilo rústico y navideño. Disponible solo en temporada.",
+"x": [
+[
+"Contenido",
+"Bellotas, palitos de chocolate y perlas"
+],
+[
+"Colores",
+"Café, dorado, rojo y verde"
+]
+],
+"u": "Queques, cupcakes, galletas y postres navideños"
+},
+{
+"id": "sp-mix-jengibre",
+"c": "navidad",
+"s": "Sprinkles",
+"m": "Temporada navideña",
+"n": "Mix galleta de jengibre",
+"p": "50 g · 500 g · 1 kg",
+"pr": 1500,
+"opts": [
+{
+"k": "50g",
+"p": "50 g",
+"pr": 1500
+},
+{
+"k": "500g",
+"p": "500 g",
+"pr": 12500
+},
+{
+"k": "1kg",
+"p": "1 kg",
+"pr": 23500
+}
+],
+"img": "img/sp-mix-jengibre.webp",
+"d": "Mezcla con hombrecitos de jengibre, estrellas doradas, fideos y perlas. Perfecta para decorar galletas y queques navideños. Disponible solo en temporada.",
+"x": [
+[
+"Contenido",
+"Hombrecitos de jengibre, estrellas y perlas"
+],
+[
+"Colores",
+"Café, dorado, rojo y blanco"
+]
+],
+"u": "Queques, cupcakes, galletas y postres navideños"
+},
+{
+"id": "sp-grageas-verdes",
+"c": "navidad",
+"s": "Sprinkles",
+"m": "Temporada navideña",
+"n": "Grageas verdes",
+"p": "50 g · 500 g · 1 kg",
+"pr": 1500,
+"opts": [
+{
+"k": "50g",
+"p": "50 g",
+"pr": 1500
+},
+{
+"k": "500g",
+"p": "500 g",
+"pr": 12500
+},
+{
+"k": "1kg",
+"p": "1 kg",
+"pr": 23500
+}
+],
+"img": "img/sp-grageas-verdes.webp",
+"d": "Bolitas pequeñas de azúcar en verde brillante. Sirven para rellenar figuras, bordes y detalles navideños. Disponible solo en temporada.",
+"x": [
+[
+"Contenido",
+"Bolitas pequeñas de azúcar"
+],
+[
+"Colores",
+"Verde"
+]
+],
+"u": "Queques, cupcakes, galletas y postres navideños"
+},
+{
+"id": "sp-perlas-verdes",
+"c": "navidad",
+"s": "Sprinkles",
+"m": "Temporada navideña",
+"n": "Perlas verdes",
+"p": "50 g · 500 g · 1 kg",
+"pr": 1500,
+"opts": [
+{
+"k": "50g",
+"p": "50 g",
+"pr": 1500
+},
+{
+"k": "500g",
+"p": "500 g",
+"pr": 12500
+},
+{
+"k": "1kg",
+"p": "1 kg",
+"pr": 23500
+}
+],
+"img": "img/sp-perlas-verdes.webp",
+"d": "Perlas de azúcar verdes y brillantes, más grandes que las grageas. Para detalles en queques, cupcakes y galletas. Disponible solo en temporada.",
+"x": [
+[
+"Contenido",
+"Perlas de azúcar"
+],
+[
+"Colores",
+"Verde"
+]
+],
+"u": "Queques, cupcakes, galletas y postres navideños"
+},
+{
+"id": "sp-fideos-verdes",
+"c": "navidad",
+"s": "Sprinkles",
+"m": "Temporada navideña",
+"n": "Fideos verdes",
+"p": "50 g · 500 g · 1 kg",
+"pr": 1500,
+"opts": [
+{
+"k": "50g",
+"p": "50 g",
+"pr": 1500
+},
+{
+"k": "500g",
+"p": "500 g",
+"pr": 12500
+},
+{
+"k": "1kg",
+"p": "1 kg",
+"pr": 23500
+}
+],
+"img": "img/sp-fideos-verdes.webp",
+"d": "Fideos de azúcar verdes, los sprinkles de toda la vida. Para cubrir cupcakes, donas y bordes de queque. Disponible solo en temporada.",
+"x": [
+[
+"Contenido",
+"Fideos de azúcar"
+],
+[
+"Colores",
+"Verde"
+]
+],
+"u": "Queques, cupcakes, galletas y postres navideños"
+},
+{
+"id": "sp-grageas-navidenas-mini",
+"c": "navidad",
+"s": "Sprinkles",
+"m": "Temporada navideña",
+"n": "Grageas navideñas mini",
+"p": "50 g · 500 g · 1 kg",
+"pr": 1500,
+"opts": [
+{
+"k": "50g",
+"p": "50 g",
+"pr": 1500
+},
+{
+"k": "500g",
+"p": "500 g",
+"pr": 12500
+},
+{
+"k": "1kg",
+"p": "1 kg",
+"pr": 23500
+}
+],
+"img": "img/sp-grageas-navidenas-mini.webp",
+"d": "Grageas mini en rojo, verde y blanco. Cubren parejo y quedan muy bien en galletas, cake pops y bordes. Disponible solo en temporada.",
+"x": [
+[
+"Contenido",
+"Bolitas pequeñas de azúcar"
+],
+[
+"Colores",
+"Rojo, verde y blanco"
+]
+],
+"u": "Queques, cupcakes, galletas y postres navideños"
+},
+{
+"id": "sp-grageas-navidenas",
+"c": "navidad",
+"s": "Sprinkles",
+"m": "Temporada navideña",
+"n": "Grageas navideñas",
+"p": "50 g · 500 g · 1 kg",
+"pr": 1500,
+"opts": [
+{
+"k": "50g",
+"p": "50 g",
+"pr": 1500
+},
+{
+"k": "500g",
+"p": "500 g",
+"pr": 12500
+},
+{
+"k": "1kg",
+"p": "1 kg",
+"pr": 23500
+}
+],
+"img": "img/sp-grageas-navidenas.webp",
+"d": "Grageas de azúcar en los colores navideños, para espolvorear sobre betún, galletas y postres. Disponible solo en temporada.",
+"x": [
+[
+"Contenido",
+"Bolitas de azúcar"
+],
+[
+"Colores",
+"Rojo, verde y blanco"
+]
+],
+"u": "Queques, cupcakes, galletas y postres navideños"
+},
+{
+"id": "sp-perlas-navidenas",
+"c": "navidad",
+"s": "Sprinkles",
+"m": "Temporada navideña",
+"n": "Perlas navideñas",
+"p": "50 g · 500 g · 1 kg",
+"pr": 1500,
+"opts": [
+{
+"k": "50g",
+"p": "50 g",
+"pr": 1500
+},
+{
+"k": "500g",
+"p": "500 g",
+"pr": 12500
+},
+{
+"k": "1kg",
+"p": "1 kg",
+"pr": 23500
+}
+],
+"img": "img/sp-perlas-navidenas.webp",
+"d": "Perlas de azúcar grandes en rojo, verde y blanco. Se ven muy bien sobre queques y cupcakes de temporada. Disponible solo en temporada.",
+"x": [
+[
+"Contenido",
+"Perlas de azúcar grandes"
+],
+[
+"Colores",
+"Rojo, verde y blanco"
+]
+],
+"u": "Queques, cupcakes, galletas y postres navideños"
+},
+{
+"id": "sp-arbolitos-verdes",
+"c": "navidad",
+"s": "Sprinkles",
+"m": "Temporada navideña",
+"n": "Sprinkles arbolitos",
+"p": "50 g · 500 g · 1 kg",
+"pr": 1500,
+"opts": [
+{
+"k": "50g",
+"p": "50 g",
+"pr": 1500
+},
+{
+"k": "500g",
+"p": "500 g",
+"pr": 12500
+},
+{
+"k": "1kg",
+"p": "1 kg",
+"pr": 23500
+}
+],
+"img": "img/sp-arbolitos-verdes.webp",
+"d": "Arbolitos de Navidad de azúcar en verde. Para decorar queques, cupcakes, galletas y chocolates navideños. Disponible solo en temporada.",
+"x": [
+[
+"Contenido",
+"Arbolitos de azúcar"
+],
+[
+"Colores",
+"Verde"
+]
+],
+"u": "Queques, cupcakes, galletas y postres navideños"
+},
+{
+"id": "sp-bastones-navidenos",
+"c": "navidad",
+"s": "Sprinkles",
+"m": "Temporada navideña",
+"n": "Sprinkles bastones",
+"p": "50 g · 500 g · 1 kg",
+"pr": 1500,
+"opts": [
+{
+"k": "50g",
+"p": "50 g",
+"pr": 1500
+},
+{
+"k": "500g",
+"p": "500 g",
+"pr": 12500
+},
+{
+"k": "1kg",
+"p": "1 kg",
+"pr": 23500
+}
+],
+"img": "img/sp-bastones-navidenos.webp",
+"d": "Bastoncitos navideños de azúcar en rojo y blanco. Un detalle infaltable en postres y galletas de diciembre. Disponible solo en temporada.",
+"x": [
+[
+"Contenido",
+"Bastoncitos de azúcar"
+],
+[
+"Colores",
+"Rojo y blanco"
+]
+],
+"u": "Queques, cupcakes, galletas y postres navideños"
+},
+{
+"id": "sp-foquitos-navidenos",
+"c": "navidad",
+"s": "Sprinkles",
+"m": "Temporada navideña",
+"n": "Sprinkles foquitos",
+"p": "50 g · 500 g · 1 kg",
+"pr": 1500,
+"opts": [
+{
+"k": "50g",
+"p": "50 g",
+"pr": 1500
+},
+{
+"k": "500g",
+"p": "500 g",
+"pr": 12500
+},
+{
+"k": "1kg",
+"p": "1 kg",
+"pr": 23500
+}
+],
+"img": "img/sp-foquitos-navidenos.webp",
+"d": "Foquitos de azúcar como las luces del árbol, en rojo y verde. Divertidos para cupcakes y galletas. Disponible solo en temporada.",
+"x": [
+[
+"Contenido",
+"Foquitos de luces navideñas"
+],
+[
+"Colores",
+"Rojo y verde"
+]
+],
+"u": "Queques, cupcakes, galletas y postres navideños"
+},
+{
+"id": "sp-copos-nieve",
+"c": "navidad",
+"s": "Sprinkles",
+"m": "Temporada navideña",
+"n": "Sprinkles copos de nieve",
+"p": "50 g · 500 g · 1 kg",
+"pr": 1500,
+"opts": [
+{
+"k": "50g",
+"p": "50 g",
+"pr": 1500
+},
+{
+"k": "500g",
+"p": "500 g",
+"pr": 12500
+},
+{
+"k": "1kg",
+"p": "1 kg",
+"pr": 23500
+}
+],
+"img": "img/sp-copos-nieve.webp",
+"d": "Copos de nieve de azúcar en celeste y blanco. Para postres con tema de invierno y Navidad blanca. Disponible solo en temporada.",
+"x": [
+[
+"Contenido",
+"Copos de nieve de azúcar"
+],
+[
+"Colores",
+"Celeste y blanco"
+]
+],
+"u": "Queques, cupcakes, galletas y postres navideños"
+},
+{
+"id": "sp-estrellas-doradas-pequenas",
+"c": "navidad",
+"s": "Sprinkles",
+"m": "Temporada navideña",
+"n": "Estrellas doradas pequeñas",
+"p": "50 g",
+"pr": 2500,
+"img": "img/sp-estrellas-doradas-pequenas.webp",
+"d": "Estrellitas de azúcar dorado con brillo metálico, pequeñas. Le dan un acabado elegante a queques, cupcakes y galletas. Disponible solo en temporada.",
+"x": [
+[
+"Contenido",
+"Estrellas de azúcar pequeñas"
+],
+[
+"Color",
+"Dorado"
+]
+],
+"u": "Queques, cupcakes, galletas y postres navideños"
+},
+{
+"id": "sp-estrellas-doradas-grandes",
+"c": "navidad",
+"s": "Sprinkles",
+"m": "Temporada navideña",
+"n": "Estrellas doradas grandes",
+"p": "50 g",
+"pr": 2500,
+"img": "img/sp-estrellas-doradas-grandes.webp",
+"d": "Estrellitas de azúcar dorado con brillo metálico, grandes. Le dan un acabado elegante a queques, cupcakes y galletas. Disponible solo en temporada.",
+"x": [
+[
+"Contenido",
+"Estrellas de azúcar grandes"
+],
+[
+"Color",
+"Dorado"
+]
+],
+"u": "Queques, cupcakes, galletas y postres navideños"
+},
+{
+"id": "sp-estrellas-plateadas-pequenas",
+"c": "navidad",
+"s": "Sprinkles",
+"m": "Temporada navideña",
+"n": "Estrellas plateadas pequeñas",
+"p": "50 g",
+"pr": 2500,
+"img": "img/sp-estrellas-plateadas-pequenas.webp",
+"d": "Estrellitas de azúcar plateado con brillo metálico, pequeñas. Le dan un acabado elegante a queques, cupcakes y galletas. Disponible solo en temporada.",
+"x": [
+[
+"Contenido",
+"Estrellas de azúcar pequeñas"
+],
+[
+"Color",
+"Plateado"
+]
+],
+"u": "Queques, cupcakes, galletas y postres navideños"
+},
+{
+"id": "sp-estrellas-plateadas-grandes",
+"c": "navidad",
+"s": "Sprinkles",
+"m": "Temporada navideña",
+"n": "Estrellas plateadas grandes",
+"p": "50 g",
+"pr": 2500,
+"img": "img/sp-estrellas-plateadas-grandes.webp",
+"d": "Estrellitas de azúcar plateado con brillo metálico, grandes. Le dan un acabado elegante a queques, cupcakes y galletas. Disponible solo en temporada.",
+"x": [
+[
+"Contenido",
+"Estrellas de azúcar grandes"
+],
+[
+"Color",
+"Plateado"
+]
+],
+"u": "Queques, cupcakes, galletas y postres navideños"
 }
 ];
 
@@ -2500,10 +3330,10 @@ function ticket(){
   <div class="foot">${e.txt}</div></div></div>`;
 }
 const ph=(c,big,p)=>p&&p.img?`<div class="ph photo"><img src="${p.img}" alt="${esc(p.m+" "+p.n)}" loading="lazy" decoding="async"></div>`:`<div class="ph ${c.k}"><span class="ms" aria-hidden="true">${c.ic}</span>${big?"":`<span class="tag">FOTO PRONTO</span>`}</div>`;
-const precio=p=>p.pr?crc(p.pr):"Consultar";
+const precio=p=>p.opts?"Desde "+crc(p.opts[0].pr):p.pr?crc(p.pr):"Consultar";
 function prodCard(p){
   const c=cat(p.c);
-  return `<div class="prod-wrap"><a class="prod" href="#p-${p.id}">${ph(c,false,p)}<div class="info"><span class="price-tag${p.pr?"":" soft"}">${precio(p)}</span><div class="spacer"></div><span class="cn">${esc(p.m)}</span><h3>${esc(p.n)}</h3><span class="pres">${esc(p.p)}</span>${p.bulk?`<span class="bulk-card">${bulkTxt(p)}</span>`:""}</div></a>${addBtn(p,true)}</div>`;
+  return `<div class="prod-wrap"><a class="prod" href="#p-${p.id}">${ph(c,false,p)}<div class="info"><span class="price-tag${p.pr?"":" soft"}">${precio(p)}</span><div class="spacer"></div><span class="cn">${esc(p.m)}</span><h3>${esc(p.n)}</h3><span class="pres">${esc(p.p)}</span>${p.bulk?`<span class="bulk-card">${bulkTxt(p)}</span>`:""}</div></a>${addBtn(p.opts?selVar(p):p,true)}</div>`;
 }
 function catCard(c){
   const ps=PRODUCTOS.filter(p=>p.c===c.id);const n=ps.length;
@@ -2603,7 +3433,7 @@ function vProducto(id){
         <div class="crumbs" style="color:var(--muted)"><a href="#catalogo">Catálogo</a><span class="ms" aria-hidden="true">chevron_right</span>${p.c==="navidad"?`<a href="#navidad">Navidad</a><span class="ms" aria-hidden="true">chevron_right</span><a href="#navidad-${slug(p.s||"Otros")}">${esc(p.s||"Otros")}</a>`:`<a href="#c-${c.id}">${esc(c.n)}</a>`}</div>
         <span class="cn">${esc(p.m)}</span>
         <h1>${esc(p.n)}</h1>
-        <span class="big-price${p.pr?"":" soft"}">${p.pr?crc(p.pr):p.var?"Precio variable":"Precio por confirmar"}</span>${p.var?`<p class="note"><span class="ms" aria-hidden="true">sync</span>El precio de este producto cambia seguido y no siempre hay. Escribinos y te confirmamos precio y disponibilidad del día.</p>`:""}
+        ${p.opts?`<span class="big-price">${crc(selVar(p).pr)}</span><div class="opts" role="group" aria-label="Elegí el tamaño">${p.opts.map(o=>`<button type="button" class="opt" data-opt="${p.id}" data-k="${o.k}" aria-pressed="${selVar(p).p===o.p}">${esc(o.p)}<small>${crc(o.pr)}</small></button>`).join("")}</div>`:`<span class="big-price${p.pr?"":" soft"}">${p.pr?crc(p.pr):p.var?"Precio variable":"Precio por confirmar"}</span>`}${p.var?`<p class="note"><span class="ms" aria-hidden="true">sync</span>El precio de este producto cambia seguido y no siempre hay. Escribinos y te confirmamos precio y disponibilidad del día.</p>`:""}
         ${p.bulk?`<div class="bulk-box"><span class="ms" aria-hidden="true">sell</span><div><b>Precio por mayor</b>Llevando ${p.bulk.n} o más: <strong>${crc(p.bulk.pr)} c/u</strong> (${p.bulk.n} por ${crc(p.bulk.pack)})</div></div>`:""}
         <table class="specs"><tbody>
           ${p.c==="navidad"?"":`<tr><th>Marca</th><td>${esc(p.m)}</td></tr>`}
@@ -2616,9 +3446,9 @@ function vProducto(id){
         ${p.u?`<div class="ideal"><span class="ms" aria-hidden="true">auto_awesome</span><div><b>Ideal para</b>${esc(p.u)}</div></div>`:""}
         ${pideColor(p)?`<p class="note"><span class="ms" aria-hidden="true">palette</span>Viene en varios colores. Agregalo a tu lista y ahí escribís cuál querés.</p>`:""}
         <div class="actions">
-          ${addBtn(p,false)}
+          ${addBtn(p.opts?selVar(p):p,false)}
           ${p.bulk?`<button type="button" class="btn btn-out" data-inc="${p.id}" data-step="${p.bulk.n}"><span class="ms" aria-hidden="true">add</span>Agregar ${p.bulk.n}</button>`:""}
-          <a class="btn btn-out" href="${wa("Hola, me interesa: "+p.m+" "+p.n+" ("+p.p+")"+(p.pr?" a "+crc(p.pr):"")+". ¿Lo tienen disponible"+(p.pr?"":" y qué precio tiene")+"?")}" target="_blank" rel="noopener"><span class="ms" aria-hidden="true">chat</span>Consultar solo este</a>
+          <a class="btn btn-out" href="${wa("Hola, me interesa: "+(p.c==="navidad"?"":p.m+" ")+p.n+" ("+(p.opts?selVar(p).p:p.p)+")"+(p.pr?" a "+crc(p.opts?selVar(p).pr:p.pr):"")+". ¿Lo tienen disponible"+(p.pr?"":" y qué precio tiene")+"?")}" target="_blank" rel="noopener"><span class="ms" aria-hidden="true">chat</span>Consultar solo este</a>
         </div>
         <p class="note"><span class="ms" aria-hidden="true">info</span>Precio de referencia; puede variar. Confirmalo por WhatsApp o en la tienda.</p>
       </div>
@@ -2713,13 +3543,16 @@ function vNavidad(gid){
 /* ---------- Mi lista ---------- */
 let LISTA={};
 try{LISTA=JSON.parse(localStorage.getItem("tortuga-lista")||"{}")||{}}catch(e){LISTA={}}
-for(const k in LISTA) if(!PRODUCTOS.some(p=>p.id===k)||!(LISTA[k]>0)) delete LISTA[k];
 const guardar=()=>{try{localStorage.setItem("tortuga-lista",JSON.stringify(LISTA))}catch(e){}};
 const PRECIO_BOLSA=50;
 let COLORES={};try{COLORES=JSON.parse(localStorage.getItem("tortuga-colores")||"{}")||{}}catch(e){COLORES={}}
 const pideColor=p=>p.c==="colorantes";
 let BOLSA=false;try{BOLSA=localStorage.getItem("tortuga-bolsa")==="1"}catch(e){}
-const prod=id=>PRODUCTOS.find(p=>p.id===id);
+const VARS={};
+const prod=id=>{if(!id.includes("~"))return PRODUCTOS.find(p=>p.id===id);if(VARS[id])return VARS[id];const [b,k]=id.split("~");const base=PRODUCTOS.find(p=>p.id===b);const o=base&&base.opts&&base.opts.find(x=>x.k===k);if(!o)return undefined;return VARS[id]={...base,id,p:o.p,pr:o.pr,opts:null,base:b}};
+const SEL={};
+for(const k in LISTA) if(!prod(k)||!(LISTA[k]>0)) delete LISTA[k];
+const selVar=p=>prod(p.id+"~"+(SEL[p.id]||p.opts[0].k));
 const unit=(p,q)=>p.bulk&&q>=p.bulk.n?p.bulk.pr:p.pr;
 const bulkTxt=p=>p.bulk?`${p.bulk.n} o más: ${crc(p.bulk.pr)} c/u`:"";
 function addBtn(p,mini){
@@ -2755,6 +3588,7 @@ document.addEventListener("click",e=>{
   else if(t.id==="vaciar"){if(t.dataset.ok){LISTA={};guardar();syncLista();app.innerHTML=vLista()}else{t.dataset.ok="1";t.textContent="Tocá otra vez para vaciar";setTimeout(()=>{if(t.isConnected){delete t.dataset.ok;t.textContent="Vaciar lista"}},3000)}}
   else if(t.id==="enviar"){const a=document.createElement("a");a.href=t.dataset.href;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()}
 },true);
+document.addEventListener("click",e=>{const b=e.target.closest("[data-opt]");if(!b)return;SEL[b.dataset.opt]=b.dataset.k;const y=scrollY;app.innerHTML=vProducto(b.dataset.opt);const v=app.querySelector(".view");if(v)v.style.animation="none";scrollTo(0,y);const n=document.querySelector(`[data-opt="${b.dataset.opt}"][data-k="${b.dataset.k}"]`);if(n)n.focus()});
 let tt;function toast(m){let el=$("#toast");if(!el){el=document.createElement("div");el.id="toast";el.setAttribute("role","status");document.body.appendChild(el)}el.textContent=m;el.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("show"),1600)}
 function mensajeLista(nombre){
   const r=resumen();const lines=["Hola, vi el catálogo de La Tortuga y quiero consultar este pedido:",""];
@@ -2769,8 +3603,8 @@ function mensajeLista(nombre){
 function vLista(){
   const r=resumen();
   const items=Object.entries(LISTA).map(([id,q])=>{const p=prod(id);if(!p)return"";const c=cat(p.c);
-    return `<li class="li"><a class="li-img" href="#p-${p.id}">${p.img?`<img src="${p.img}" alt="">`:`<span class="ms" aria-hidden="true">${c.ic}</span>`}</a>
-    <div class="li-info"><span class="cn">${esc(p.m)}</span><a href="#p-${p.id}"><b>${esc(p.n)}</b></a><span class="pres">${esc(p.p)} · ${p.pr?crc(unit(p,q))+" c/u":"precio por confirmar"}</span>${p.bulk?(q>=p.bulk.n?`<span class="bulk-ok"><span class="ms" aria-hidden="true">sell</span>Precio por mayor aplicado</span>`:`<span class="bulk-hint">Llevando ${p.bulk.n} o más: ${crc(p.bulk.pr)} c/u (te faltan ${p.bulk.n-q})</span>`):""}
+    return `<li class="li"><a class="li-img" href="#p-${p.base||p.id}">${p.img?`<img src="${p.img}" alt="">`:`<span class="ms" aria-hidden="true">${c.ic}</span>`}</a>
+    <div class="li-info"><span class="cn">${esc(p.m)}</span><a href="#p-${p.base||p.id}"><b>${esc(p.n)}</b></a><span class="pres">${esc(p.p)} · ${p.pr?crc(unit(p,q))+" c/u":"precio por confirmar"}</span>${p.bulk?(q>=p.bulk.n?`<span class="bulk-ok"><span class="ms" aria-hidden="true">sell</span>Precio por mayor aplicado</span>`:`<span class="bulk-hint">Llevando ${p.bulk.n} o más: ${crc(p.bulk.pr)} c/u (te faltan ${p.bulk.n-q})</span>`):""}
     ${pideColor(p)?`<label class="color-f" for="col-${p.id}"><span class="ms" aria-hidden="true">palette</span><input id="col-${p.id}" type="text" data-color="${p.id}" maxlength="80" placeholder="¿Qué color? Ej: rojo y negro" value="${esc(COLORES[p.id]||"")}"></label>`:""}</div>
     <div class="li-qty"><div class="stepper sm"><button type="button" data-dec="${p.id}" aria-label="Quitar uno">−</button><span>${q}</span><button type="button" data-inc="${p.id}" aria-label="Agregar uno">+</button></div>
     <span class="li-sub">${p.pr?crc(unit(p,q)*q):"—"}</span><button type="button" class="li-del" data-del="${p.id}" aria-label="Quitar ${esc(p.n)}"><span class="ms" aria-hidden="true">delete</span></button></div></li>`}).join("");
