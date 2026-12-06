@@ -19,7 +19,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Store", "name": "Empaques La Tortuga y Más", "alternateName": "La Tortuga", "description": "Empaques, utensilios e insumos para pastelería y repostería en Cartago, Costa Rica.", "url": "https://la-tortuga-empaques-y-mas.github.io/", "logo": "https://la-tortuga-empaques-y-mas.github.io/logo.webp", "image": "https://la-tortuga-empaques-y-mas.github.io/share.jpg", "telephone": "+506 8536-3359", "address": {"@type": "PostalAddress", "streetAddress": "Avenida 1 (del Comercio), frente a la gasolinera Raúl Molina", "addressLocality": "Cartago", "addressRegion": "Cartago", "addressCountry": "CR"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "18:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "18:00"}], "foundingDate": "2009", "currenciesAccepted": "CRC", "sameAs": ["https://www.facebook.com/share/1FsdbZKD68/", "https://www.instagram.com/la_tortuga_empaques_y_mas_"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Store", "name": "Empaques La Tortuga y Más", "alternateName": "La Tortuga", "description": "Empaques, utensilios e insumos para pastelería y repostería en Cartago, Costa Rica.", "url": "https://la-tortuga-empaques-y-mas.github.io/", "logo": "https://la-tortuga-empaques-y-mas.github.io/logo.webp", "image": "https://la-tortuga-empaques-y-mas.github.io/share.jpg", "telephone": "+506 8536-3359", "address": {"@type": "PostalAddress", "streetAddress": "Avenida 1 (del Comercio), frente a la gasolinera Raúl Molina", "addressLocality": "Cartago", "addressRegion": "Cartago", "addressCountry": "CR"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "18:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "18:00"}], "foundingDate": "2009", "currenciesAccepted": "CRC", "sameAs": ["https://www.facebook.com/share/1FsdbZKD68/", "https://www.instagram.com/la_tortuga_empaques_y_mas_"], "specialOpeningHoursSpecification": [{"@type": "OpeningHoursSpecification", "validFrom": "2026-12-06", "validThrough": "2026-12-06", "opens": "09:00", "closes": "13:00"}, {"@type": "OpeningHoursSpecification", "validFrom": "2026-12-13", "validThrough": "2026-12-13", "opens": "09:00", "closes": "13:00"}, {"@type": "OpeningHoursSpecification", "validFrom": "2026-12-20", "validThrough": "2026-12-20", "opens": "09:00", "closes": "13:00"}]}</script>
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]{display:none!important}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -205,6 +205,7 @@ section.block{padding-block:48px 8px}
 .hours td{padding:9px 0;border-top:2px dashed #C9D2C0}
 .hours td:last-child{text-align:right;font-weight:800}
 .hours tr.today td{color:#3F5B08}
+.ticket .esp{display:flex;gap:8px;align-items:flex-start;margin:12px 0 0;padding:10px 12px;border-radius:10px;background:#FBE3E3;color:#8A1C1C;font-size:14px;font-weight:800;line-height:1.35}.ticket .esp .ms{font-size:18px;margin-top:1px}
 .ticket .foot{margin-top:12px;text-align:center;font-size:13px;font-weight:700;color:#56677C}
 
 /* Catálogo */
@@ -487,7 +488,8 @@ const TIENDA={
   mapa:"https://www.google.com/maps/search/?api=1&query=Empaques+La+Tortuga+y+M%C3%A1s+Cartago",
   facebook:"https://www.facebook.com/share/1FsdbZKD68/",
   instagram:"https://www.instagram.com/la_tortuga_empaques_y_mas_",
-  horario:[{d:"Lunes a viernes",dias:[1,2,3,4,5],a:8*60,c:18*60+30,txt:"8:00 a. m. – 6:30 p. m."},{d:"Sábado",dias:[6],a:8*60,c:18*60,txt:"8:00 a. m. – 6:00 p. m."},{d:"Domingo",dias:[0],cerrado:true,txt:"Cerrado"}]
+  horario:[{d:"Lunes a viernes",dias:[1,2,3,4,5],a:8*60,c:18*60+30,txt:"8:00 a. m. – 6:30 p. m."},{d:"Sábado",dias:[6],a:8*60,c:18*60,txt:"8:00 a. m. – 6:00 p. m."},{d:"Domingo",dias:[0],cerrado:true,txt:"Cerrado"}],
+  especiales:[{f:"2026-11-29",a:9*60,c:13*60},{f:"2026-12-06",a:9*60,c:13*60},{f:"2026-12-13",a:9*60,c:13*60},{f:"2026-12-20",a:9*60,c:13*60}]
 };
 
 /* Temporada: cambiá activa a false cuando termine la Navidad */
@@ -3312,12 +3314,22 @@ $("#waTop").href=wa("Hola, vi el catálogo de La Tortuga en la página web y ten
 function crNow(){
   const parts=new Intl.DateTimeFormat("en-US",{timeZone:"America/Costa_Rica",weekday:"short",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date());
   const g=t=>parts.find(p=>p.type===t).value;
-  return {day:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(g("weekday")),min:(+g("hour")%24)*60+ +g("minute")};
+  const fecha=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Costa_Rica"}).format(new Date());
+  return {day:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(g("weekday")),min:(+g("hour")%24)*60+ +g("minute"),fecha};
 }
+const hm=m=>{const h=Math.floor(m/60),mm=m%60,h12=h%12||12;return h12+":"+String(mm).padStart(2,"0")+(h<12?" a. m.":" p. m.")};
+const MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const proxEsp=f=>(TIENDA.especiales||[]).filter(e=>e.f>=f);
+function espTxt(f){const L=proxEsp(f);if(!L.length)return"";const ds=L.map(e=>+e.f.slice(8));const mes=MESES[+L[L.length-1].f.slice(5,7)-1];const lista=ds.length>1?ds.slice(0,-1).join(", ")+" y "+ds[ds.length-1]:ds[0];const mismoH=L.every(e=>e.a===L[0].a&&e.c===L[0].c);return `Abrimos ${ds.length>1?"los domingos":"el domingo"} ${lista} de ${mes}${mismoH?", de "+hm(L[0].a)+" a "+hm(L[0].c):""}`}
 function estado(){
-  const {day,min}=crNow();
+  const {day,min,fecha}=crNow();
   const h=TIENDA.horario.find(x=>x.dias.includes(day));
   const idx=TIENDA.horario.indexOf(h);
+  const esp=(TIENDA.especiales||[]).find(e=>e.f===fecha);
+  if(esp){if(min>=esp.a&&min<esp.c)return {on:true,txt:"Abierto hoy domingo · cerramos a la "+hm(esp.c),today:idx,hoy:hm(esp.a)+" – "+hm(esp.c)};
+    if(min<esp.a)return {on:false,txt:"Hoy domingo abrimos a las "+hm(esp.a),today:idx,hoy:hm(esp.a)+" – "+hm(esp.c)};
+    return {on:false,txt:"Cerrado ahora · abrimos el lunes a las 8:00 a. m.",today:idx,hoy:hm(esp.a)+" – "+hm(esp.c)}}
+  if(day===6&&min>=h.c){const t=new Date(Date.parse(fecha+"T12:00:00Z")+864e5).toISOString().slice(0,10);const m=(TIENDA.especiales||[]).find(e=>e.f===t);if(m)return {on:false,txt:"Cerrado ahora · abrimos mañana domingo a las "+hm(m.a),today:idx}}
   if(h.cerrado) return {on:false,txt:"Hoy domingo cerramos · abrimos el lunes a las 8:00 a. m.",today:idx};
   if(min>=h.a&&min<h.c) return {on:true,txt:"Abierto ahora · cerramos a las "+(h.c===1110?"6:30 p. m.":"6:00 p. m."),today:idx};
   if(min<h.a) return {on:false,txt:"Cerrado ahora · abrimos hoy a las 8:00 a. m.",today:idx};
@@ -3326,7 +3338,8 @@ function estado(){
 function ticket(){
   const e=estado();
   return `<div class="ticket-wrap"><div class="ticket" aria-label="Horario de atención"><div class="th">Horario</div><div class="ts">LA TORTUGA · CARTAGO</div>
-  <table class="hours"><tbody>${TIENDA.horario.map((h,i)=>`<tr class="${i===e.today?"today":""}"><td>${h.d}${i===e.today?" · hoy":""}</td><td>${h.txt}</td></tr>`).join("")}</tbody></table>
+  <table class="hours"><tbody>${TIENDA.horario.map((h,i)=>`<tr class="${i===e.today?"today":""}"><td>${h.d}${i===e.today?" · hoy":""}</td><td>${i===e.today&&e.hoy?e.hoy:h.txt}</td></tr>`).join("")}</tbody></table>
+  ${espTxt(crNow().fecha)?`<p class="esp"><span class="ms" aria-hidden="true">event_available</span>${espTxt(crNow().fecha)}</p>`:""}
   <div class="foot">${e.txt}</div></div></div>`;
 }
 const ph=(c,big,p)=>p&&p.img?`<div class="ph photo"><img src="${p.img}" alt="${esc(p.m+" "+p.n)}" loading="lazy" decoding="async"></div>`:`<div class="ph ${c.k}"><span class="ms" aria-hidden="true">${c.ic}</span>${big?"":`<span class="tag">FOTO PRONTO</span>`}</div>`;
